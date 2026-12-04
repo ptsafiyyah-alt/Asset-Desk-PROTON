@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* PROTON Holdings Berhad Corporate Palette */
+  --color-proton-obsidian: #111317;
+  --color-proton-carbon: #181B20;
+  --color-proton-graphite: #232730;
+  --color-proton-crimson: #C8102E;
+  --color-proton-crimson-dark: #A60D26;
+  --color-proton-copper: #9A7B56;
+  --color-proton-silver: #E4E6EB;
+  --color-proton-mist: #F4F5F7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle metallic silver desk surface for the A4 preview backdrop */
+.proton-drafting-desk {
+  background-color: #E8EAEE;
+  background-image: radial-gradient(rgba(17, 19, 23, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Print only the exact A4 custodian form cleanly */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: none !important;
+    background: #ffffff !important;
+    z-index: 9999 !important;
+  }
+}
